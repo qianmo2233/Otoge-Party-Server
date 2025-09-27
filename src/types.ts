@@ -1,13 +1,21 @@
-import { DateTime, Str } from "chanfana";
 import type { Context } from "hono";
-import { z } from "zod";
 
-export type AppContext = Context<{ Bindings: Env }>;
+export type AppContext = Context<{
+  Bindings: Env;
+  Variables: {
+    openid: string;
+    session_key: string;
+	wx_access_token: string;
+	wx_access_token_expires_at: number;
+  };
+}>;
 
-export const Task = z.object({
-	name: Str({ example: "lorem" }),
-	slug: Str(),
-	description: Str({ required: false }),
-	completed: z.boolean().default(false),
-	due_date: DateTime(),
-});
+export interface Env {
+  WX_APPID: string;
+  WX_SECRET: string;
+  JWT_SECRET: string;
+  JWT_EXPIRATION: string;
+  JWT_REFRESH_EXPIRATION: string;
+  WECHAT_KV: KVNamespace;
+  DB: D1Database;
+}
