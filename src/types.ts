@@ -1,14 +1,18 @@
 import type { Context } from "hono";
+import { User } from "./models/userModel";
 
-export type AppContext = Context<{
+export type AppEnv = {
   Bindings: Env;
   Variables: {
     openid: string;
     session_key: string;
-	wx_access_token: string;
-	wx_access_token_expires_at: number;
+    wx_access_token: string;
+    wx_access_token_expires_at: number;
+    user: User;
   };
-}>;
+}
+
+export type AppContext = Context<AppEnv>;
 
 export interface Env {
   WX_APPID: string;
@@ -19,3 +23,5 @@ export interface Env {
   WECHAT_KV: KVNamespace;
   DB: D1Database;
 }
+
+export type RepositoryResult<T> = { success: true; data: T } | { success: false; error: string };
